@@ -5,7 +5,7 @@ from a deliberately naive baseline to an optimized, autoscaled Kubernetes
 deployment. Every layer is benchmarked against the one before it, so each
 optimization comes with a measured before/after number.
 
-**Model:** Qwen3-8B  **Hardware:** NVIDIA L4 (24 GB)  **Status:** Phases 0–5 complete, Phase 6 next
+**Model:** Qwen3-8B  **Hardware:** NVIDIA L4 (24 GB)  **Status:** Phases 0–6 complete, Phase 7 next
 
 ---
 
@@ -238,6 +238,26 @@ Full write-up: [docs/phase-5-kubernetes.md](docs/phase-5-kubernetes.md)
 
 ---
 
+## Phase 6 findings: cache-aware routing and autoscaling
+
+Four engine replicas (the llm-d simulator, configured from the L4
+measurements of Phases 1–2) behind the **llm-d router** (the Gateway API
+Inference Extension's endpoint picker, standalone with Envoy), and **KEDA**
+scaling them on requests in flight. All numbers are from the simulator on
+kind: they show behavior, not GPU speed.
+
+**1. Prefix-aware routing raised the KV-cache hit rate from 34% to 91% and cut median TTFT from 656 ms to 50 ms** on a 48-tenant workload whose system prompts don't all fit on one replica.
+
+**2. Load balancing alone gained nothing:** the router without its prefix-cache scorer spread requests almost perfectly evenly and still hit 34.5%.
+
+**3. The default router profile can pile a cold burst onto one replica** (23 rejected requests in 1 of 4 runs): its load signals come from periodic scrapes, and a shared prompt preamble tips the prefix scorer. Adding the router's own in-flight count gave 0 failures in 4 runs and tighter balance.
+
+**4. The autoscaler reacted in 7 s, but capacity took 73 s,** almost all of it the simulated 60 s model load. Scaling on requests in flight (16 per replica) acts while TPOT is still ~33 ms; vLLM's waiting queue only grows once TPOT has already roughly tripled.
+
+Full write-up: [docs/phase-6-routing-autoscaling.md](docs/phase-6-routing-autoscaling.md)
+
+---
+
 ## Roadmap
 
 - [x] **Phase 0: Baseline.** Naive HF server and benchmark harness
@@ -258,7 +278,7 @@ Full write-up: [docs/phase-5-kubernetes.md](docs/phase-5-kubernetes.md)
 - [x] **Phase 3: Gateway.** API keys, per-key rate limiting (Redis), streaming proxy, overhead benchmark
 - [x] **Phase 4: Containers.** Multi-stage gateway image, compose stack, Trivy scans, official vLLM image on a GPU
 - [x] **Phase 5: Kubernetes.** Helm chart, probes, zero-downtime rolling updates, real vLLM via an external Service, GPU scheduling (simulated node)
-- [ ] **Phase 6: Routing and autoscaling.** KV-cache-aware routing, KEDA autoscaling on queue depth
+- [x] **Phase 6: Routing and autoscaling.** llm-d router (prefix-cache aware), KEDA autoscaling on requests in flight (simulated replicas)
 - [ ] **Phase 7: Observability and CI.** Grafana dashboards, tracing, benchmark regression gate in CI
 
 ---
@@ -271,6 +291,8 @@ TokenForge/
 ├── deploy/
 │   ├── kind.yaml           # local cluster: 1 control plane + 2 workers
 │   ├── fake-gpu.sh         # makes a kind worker look like a GPU node
+│   ├── router.sh           # llm-d router (standalone) + router-*.yaml profiles
+│   ├── autoscaling.sh      # minimal Prometheus + KEDA
 │   └── helm/tokenforge/    # chart: gateway, Redis, engine (simulator or external vLLM)
 ├── baseline/
 │   └── server.py           # Phase 0: naive HF server (frozen; it's the "before")
@@ -282,6 +304,9 @@ TokenForge/
 │   ├── phase4.sh           # Phase 4: laptop compose stack against a vLLM pod, then Trivy
 │   ├── phase5.sh           # Phase 5: kind cluster against a vLLM pod (creates + deletes it)
 │   ├── rollout.sh          # Phase 5: rolling updates under load
+│   ├── phase6_routing.sh   # Phase 6: Service vs llm-d router profiles
+│   ├── phase6_autoscale.sh # Phase 6: KEDA under a load step
+│   ├── plot_timeline.py    # replicas + TTFT over time
 │   ├── workloads/          # committed once, never edited
 │   └── results/            # one JSON per run, with full metadata
 ├── gateway/

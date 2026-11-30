@@ -1,0 +1,29 @@
+{{- $a := .Values.engine.autoscaling }}
+{{- if $a.enabled }}
+# KEDA scales the engine Deployment on requests in flight (running + waiting) per replica,
+# read from Prometheus. Needs deploy/autoscaling.sh.
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata:
+  name: {{ .Release.Name }}-engine
+  labels: {app.kubernetes.io/name: engine, app.kubernetes.io/instance: {{ .Release.Name }}}
+spec:
+  scaleTargetRef: {name: {{ .Release.Name }}-engine}
+  minReplicaCount: {{ $a.minReplicas }}
+  maxReplicaCount: {{ $a.maxReplicas }}
+  # No pollingInterval: between 1 and N replicas the HPA's own ~15 s cycle decides, not KEDA's polling.
+  advanced:
+    horizontalPodAutoscalerConfig:
+      behavior:
+        # Add capacity at once; a new replica still needs a model load before it helps.
+        scaleUp: {stabilizationWindowSeconds: 0, policies: [{type: Pods, value: 4, periodSeconds: 15}]}
+        # Remove it slowly: a removed replica costs another model load if load comes back.
+        scaleDown: {stabilizationWindowSeconds: {{ $a.scaleDownWindowSeconds }}, policies: [{type: Pods, value: 1, periodSeconds: 30}]}
+  triggers:
+    - type: prometheus
+      metricType: AverageValue   # desired replicas = ceil(query result / threshold)
+      metadata:
+        serverAddress: {{ $a.prometheusUrl }}
+        query: sum(vllm:num_requests_running{pod=~"{{ .Release.Name }}-engine-.*"}) + sum(vllm:num_requests_waiting{pod=~"{{ .Release.Name }}-engine-.*"})
+        threshold: {{ $a.targetInFlightPerReplica | quote }}
+{{- end }}

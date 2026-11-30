@@ -5,6 +5,7 @@ Never edit a committed workload; write a new file (e.g. chat_v2.jsonl) instead.
   chat.jsonl           mixed lengths, general serving
   shared_prefix.jsonl  same ~2k-token system prompt, for prefix caching
   long_context.jsonl   ~8k-token inputs, for prefill and KV cache memory
+  multi_prefix.jsonl   48 tenants, each with its own ~2k-token system prompt, for cache-aware routing
 
 Run:
     python bench/make_workloads.py --out-dir bench/workloads
@@ -113,6 +114,26 @@ def long_context_workload(rng, n):
     return rows
 
 
+def multi_prefix_workload(rng, n, tenants=48):
+    """Requests from several tenants, each with its own ~2k-token system prompt, in random order."""
+    # The tenant id comes first, so prompts differ from the first token (and first cache block).
+    systems = [f"Tenant {t:02d}. You are this tenant's analyst. Use this background:\n"
+               + make_text(rng, 1500) for t in range(tenants)]
+    rows = []
+    for i in range(n):
+        t = rng.randrange(tenants)
+        question = f"{make_text(rng, rng.randint(10, 40))} {rng.choice(QUESTIONS)}"
+        rows.append({
+            "id": f"tenant{t:02d}-{i:04d}",
+            "messages": [
+                {"role": "system", "content": systems[t]},
+                {"role": "user", "content": question},
+            ],
+            "max_tokens": 128,
+        })
+    return rows
+
+
 def write_jsonl(path: Path, rows):
     """Write one JSON object per line."""
     with path.open("w") as f:
@@ -128,6 +149,7 @@ def main():
     p.add_argument("--num-chat", type=int, default=500)
     p.add_argument("--num-prefix", type=int, default=200)
     p.add_argument("--num-long", type=int, default=50)
+    p.add_argument("--num-multi", type=int, default=800)
     args = p.parse_args()
 
     out = Path(args.out_dir)
@@ -138,6 +160,8 @@ def main():
                 shared_prefix_workload(random.Random(args.seed + 1), args.num_prefix))
     write_jsonl(out / "long_context.jsonl",
                 long_context_workload(random.Random(args.seed + 2), args.num_long))
+    write_jsonl(out / "multi_prefix.jsonl",
+                multi_prefix_workload(random.Random(args.seed + 3), args.num_multi))
 
 
 if __name__ == "__main__":

@@ -10,6 +10,7 @@ Set UPSTREAM_API_KEY when the engine requires one (vllm serve --api-key).
 
 import hashlib
 import json
+import logging
 import math
 import os
 from contextlib import asynccontextmanager
@@ -25,6 +26,7 @@ REDIS_URL = os.environ.get("REDIS_URL", "redis://localhost:6379")
 MAX_BODY_BYTES = 1_000_000
 DEFAULT_MAX_TOKENS = 512
 MAX_TOKENS_CAP = 4096
+log = logging.getLogger("tokenforge.gateway")
 
 # Token buckets, checked and charged atomically. KEYS: one bucket per limit.
 # ARGV: (per-minute limit, cost) for each bucket. Charges every bucket or none.
@@ -168,9 +170,11 @@ async def chat_completions(request: Request):
     try:
         resp = await http.send(http.build_request("POST", "/v1/chat/completions", json=body),
                                stream=True)
-    except httpx.TimeoutException:
+    except httpx.TimeoutException as e:
+        log.warning("engine timed out: %r", e)
         raise APIError(504, "engine timed out")
-    except httpx.HTTPError:
+    except httpx.HTTPError as e:
+        log.warning("engine unavailable: %r", e)
         raise APIError(502, "engine unavailable")
     # aclose runs when the stream ends or the client disconnects; closing the
     # upstream connection makes vLLM abort the request and free its KV cache.

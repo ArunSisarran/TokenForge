@@ -1,0 +1,24 @@
+# Overlay: the router's default profile plus active-request-scorer, which counts the
+# requests the router itself has in flight per pod (instant), unlike queue and KV-cache
+# scores, which come from periodic metric scrapes (Phase 6 setup D).
+router:
+  epp:
+    pluginsConfigFile: inflight.yaml
+    pluginsConfig:
+      apiVersion: llm-d.ai/v1
+      kind: EndpointPickerConfig
+      plugins:
+        - type: queue-scorer
+        - type: kv-cache-utilization-scorer
+        - type: prefix-cache-scorer
+        - type: active-request-scorer
+        - type: metrics-data-source
+          parameters: {scheme: http, path: /metrics, insecureSkipVerify: true}
+        - type: core-metrics-extractor
+      schedulingProfiles:
+        - name: default
+          plugins:
+            - {pluginRef: queue-scorer, weight: 2}
+            - {pluginRef: kv-cache-utilization-scorer, weight: 2}
+            - {pluginRef: prefix-cache-scorer, weight: 3}
+            - {pluginRef: active-request-scorer, weight: 2}

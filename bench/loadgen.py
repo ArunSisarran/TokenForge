@@ -13,6 +13,7 @@ Run:
 
 import argparse
 import asyncio
+import itertools
 import json
 import platform
 import random
@@ -41,7 +42,7 @@ async def send_one(client: httpx.AsyncClient, url: str, model: str | None,
         body["ignore_eos"] = True
     body.update(item.get("extra_body", {}))
 
-    record = {"id": item["id"], "ok": False, "error": None,
+    record = {"id": item["id"], "ok": False, "error": None, "start_unix": time.time(),
               "ttft_s": None, "e2e_s": None, "tpot_s": None,
               "prompt_tokens": None, "completion_tokens": None,
               "num_chunks": 0}
@@ -252,15 +253,16 @@ async def main():
 
     random.Random(args.seed).shuffle(items)
     if len(items) < max(args.num_requests, args.min_rounds * max(args.concurrency)):
-        print(f"note: workload has only {len(items)} requests")
+        print(f"note: workload has only {len(items)} requests; levels that need more reuse them in order")
 
     print(f"Benchmarking {endpoint} with {Path(args.workload).name}, label={args.label}")
     meta = gather_metadata(args)
     await warmup(endpoint, args.model, items, args.ignore_eos, args.timeout, args.warmup, headers)
 
     summaries, raw = [], {}
+    meta["run_start_unix"] = time.time()
     for c in args.concurrency:
-        level_items = items[: max(args.num_requests, args.min_rounds * c)]
+        level_items = list(itertools.islice(itertools.cycle(items), max(args.num_requests, args.min_rounds * c)))
         print(f"  concurrency={c}: {len(level_items)} requests ...", flush=True)
         results, wall_s = await run_level(endpoint, args.model, level_items, c,
                                           args.ignore_eos, args.timeout, headers)

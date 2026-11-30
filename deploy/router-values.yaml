@@ -1,0 +1,16 @@
+# llm-d router (standalone: endpoint picker + Envoy sidecar) in front of the TokenForge
+# engine pods. Used by deploy/router.sh. Clients send requests to http://tfr-epp:8081.
+router:
+  modelServers:
+    matchLabels: {app.kubernetes.io/name: engine, app.kubernetes.io/instance: tf}
+    targetPorts: [{number: 8000}]
+  epp:
+    image: {tag: v1.0.0, pullPolicy: IfNotPresent}
+    # The chart's defaults (8 CPUs, 8 GiB) are sized for production; this is a laptop.
+    resources:
+      requests: {cpu: 250m, memory: 256Mi}
+      limits: {memory: 1Gi}
+  proxy:
+    resources:
+      requests: {cpu: 250m, memory: 128Mi}
+      limits: {memory: 512Mi}
