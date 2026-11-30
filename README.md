@@ -5,7 +5,7 @@ from a deliberately naive baseline to an optimized, autoscaled Kubernetes
 deployment. Every layer is benchmarked against the one before it, so each
 optimization comes with a measured before/after number.
 
-**Model:** Qwen3-8B  **Hardware:** NVIDIA L4 (24 GB)  **Status:** Phases 0–4 complete, Phase 5 next
+**Model:** Qwen3-8B  **Hardware:** NVIDIA L4 (24 GB)  **Status:** Phases 0–5 complete, Phase 6 next
 
 ---
 
@@ -218,6 +218,26 @@ Full write-up: [docs/phase-4-docker.md](docs/phase-4-docker.md)
 
 ---
 
+## Phase 5 findings: Kubernetes
+
+One Helm chart runs the gateway (2 replicas), Redis (StatefulSet,
+NetworkPolicy) and an engine: the llm-d inference simulator inside a local
+`kind` cluster, or real vLLM on a RunPod pod outside it. All GPU work stays on
+RunPod, which can't host Kubernetes, so GPU scheduling was tested on a
+**simulated GPU node** (a kind worker advertising `nvidia.com/gpu: 1`).
+
+**1. A 5-second `preStop` pause took rolling-update failures from 18 and 15 to 0 and 0** (500 requests, 2 gateway restarts per run). Every failure was a new request reaching a pod that had just been told to stop, before the Service had stopped routing to it.
+
+**2. Kubernetes' default 30 s grace period silently cut a long stream at 1,532 of 3,000 tokens.** A grace period sized from the gateway's own limit (360 s) let it finish.
+
+**3. The cluster in front of real vLLM costs nothing measurable:** 949–951 tok/s at c=64 vs 945–951 direct, with direct and cluster runs alternated so internet noise affects both equally. Alternating also showed that the faster-through-the-gateway TTFT from Phase 4 is systematic, not network drift.
+
+**4. With one GPU, Kubernetes' default update strategy gets stuck forever** (the new pod waits for the old pod's GPU). Stopping the old pod first works, but costs one model load of downtime: 60 s with the simulator, ~2–3 min with real vLLM.
+
+Full write-up: [docs/phase-5-kubernetes.md](docs/phase-5-kubernetes.md)
+
+---
+
 ## Roadmap
 
 - [x] **Phase 0: Baseline.** Naive HF server and benchmark harness
@@ -237,7 +257,7 @@ Full write-up: [docs/phase-4-docker.md](docs/phase-4-docker.md)
     - [x] SGLang comparison
 - [x] **Phase 3: Gateway.** API keys, per-key rate limiting (Redis), streaming proxy, overhead benchmark
 - [x] **Phase 4: Containers.** Multi-stage gateway image, compose stack, Trivy scans, official vLLM image on a GPU
-- [ ] **Phase 5: Kubernetes.** Helm chart, GPU scheduling, probes, rolling updates
+- [x] **Phase 5: Kubernetes.** Helm chart, probes, zero-downtime rolling updates, real vLLM via an external Service, GPU scheduling (simulated node)
 - [ ] **Phase 6: Routing and autoscaling.** KV-cache-aware routing, KEDA autoscaling on queue depth
 - [ ] **Phase 7: Observability and CI.** Grafana dashboards, tracing, benchmark regression gate in CI
 
@@ -248,6 +268,10 @@ Full write-up: [docs/phase-4-docker.md](docs/phase-4-docker.md)
 ```
 TokenForge/
 ├── compose.yaml            # gateway + Redis (+ fake engine with --profile fake)
+├── deploy/
+│   ├── kind.yaml           # local cluster: 1 control plane + 2 workers
+│   ├── fake-gpu.sh         # makes a kind worker look like a GPU node
+│   └── helm/tokenforge/    # chart: gateway, Redis, engine (simulator or external vLLM)
 ├── baseline/
 │   └── server.py           # Phase 0: naive HF server (frozen; it's the "before")
 ├── bench/
@@ -256,6 +280,8 @@ TokenForge/
 │   ├── plot.py             # latency vs throughput chart
 │   ├── phase2.sh           # Phase 2 engine experiments, run back to back on the GPU
 │   ├── phase4.sh           # Phase 4: laptop compose stack against a vLLM pod, then Trivy
+│   ├── phase5.sh           # Phase 5: kind cluster against a vLLM pod (creates + deletes it)
+│   ├── rollout.sh          # Phase 5: rolling updates under load
 │   ├── workloads/          # committed once, never edited
 │   └── results/            # one JSON per run, with full metadata
 ├── gateway/

@@ -11,6 +11,11 @@ metadata:
   labels: {app.kubernetes.io/name: engine, app.kubernetes.io/instance: {{ .Release.Name }}}
 spec:
   replicas: 1
+  {{- if $e.gpus }}
+  # Each replica holds a GPU and there's no spare one, so a rolling update can't start
+  # the new pod first: stop the old pod, then start the new one (downtime = model load).
+  strategy: {type: RollingUpdate, rollingUpdate: {maxSurge: 0, maxUnavailable: 1}}
+  {{- end }}
   selector:
     matchLabels: {app.kubernetes.io/name: engine, app.kubernetes.io/instance: {{ .Release.Name }}}
   template:
@@ -20,6 +25,9 @@ spec:
       securityContext:
         runAsNonRoot: true
         seccompProfile: {type: RuntimeDefault}
+      {{- if $e.gpus }}
+      tolerations: [{key: nvidia.com/gpu, operator: Exists, effect: NoSchedule}]
+      {{- end }}
       containers:
         - name: engine
           image: {{ $e.simulator.image }}
@@ -30,7 +38,9 @@ spec:
           startupProbe: {httpGet: {path: /health/ready, port: http}, periodSeconds: 5, failureThreshold: 60}
           readinessProbe: {httpGet: {path: /health/ready, port: http}, periodSeconds: 5}
           livenessProbe: {httpGet: {path: /health, port: http}, periodSeconds: 10}
-          resources: {{- toYaml $e.simulator.resources | nindent 12 }}
+          {{- $res := deepCopy $e.simulator.resources }}
+          {{- if $e.gpus }}{{ $_ := set $res.limits "nvidia.com/gpu" $e.gpus }}{{ end }}
+          resources: {{- toYaml $res | nindent 12 }}
           securityContext:
             allowPrivilegeEscalation: false
             readOnlyRootFilesystem: true
