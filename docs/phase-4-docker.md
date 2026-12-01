@@ -188,10 +188,14 @@ faster. I first put this down to the network changing between two runs made
 5 minutes apart. **Correction (Phase 5, piece 3):** with direct and cluster
 runs alternated twice, the indirect path was again 100–150 ms faster at
 c ≥ 8 in both rounds, so the effect is systematic, not drift. At c=1 it's
-within the ±20–30 ms run-to-run noise. My unverified hypothesis is the client
-side: going direct, loadgen on macOS receives every stream over the internet
-itself; via the gateway, a Linux process does. Either way, the gateway's
-~2.5 ms (Phase 3) can't be seen through this path.
+within the ±20–30 ms run-to-run noise. My hypothesis was the client side:
+going direct, loadgen on macOS receives every stream over the internet
+itself; via the gateway, a Linux process does. **The final session ruled that
+out** (see Phase 7): from a Linux pod inside the cluster, direct was still
+slower than through the gateway. The cause is still open; the leading suspect
+is the gateway's warm, long-lived connection pool versus loadgen's fresh
+connections at every level. Either way, the gateway's ~2.5 ms (Phase 3) can't
+be seen through this path.
 
 **4. Docker Desktop's slowdown didn't appear on real hardware.** The laptop
 smoke run had suggested +52 ms TTFT at c=64 through the containerized

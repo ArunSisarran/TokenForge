@@ -212,7 +212,7 @@ a volume. I ran the compose stack on my laptop against vLLM on a RunPod L4.
 
 **3. The vLLM image has 12x the findings (2,650, 18 critical), but 51% of them and every critical are kernel headers (`linux-libc-dev`)** that a container never runs. The image's size (CUDA, ffmpeg, ~300 Python packages) drives the count.
 
-**4. Going over the internet raised TTFT, not TPOT:** c=1 TTFT p50 rose from 80 ms to 154–236 ms, while TPOT stayed at 20.8 ms. The gateway's ~2.5 ms (Phase 3) can't be seen over this path: from c=8 up, requests through the gateway were consistently 100–150 ms *faster* to the first token than direct, an effect I first misread as network drift (corrected in Phase 5, cause still unverified).
+**4. Going over the internet raised TTFT, not TPOT:** c=1 TTFT p50 rose from 80 ms to 154–236 ms, while TPOT stayed at 20.8 ms. The gateway's ~2.5 ms (Phase 3) can't be seen over this path: from c=8 up, requests through the gateway were consistently 100–150 ms *faster* to the first token than direct, an effect I first misread as network drift (corrected in Phase 5). A later test ruled out my next guess, the macOS client; the cause is still open.
 
 Full write-up: [docs/phase-4-docker.md](docs/phase-4-docker.md)
 
@@ -272,6 +272,8 @@ against its base branch.
 **3. Two router replicas cut that to 5, at a price:** each replica keeps its own record of where prefixes are cached, so the hit rate fell from 91% to 80%.
 
 **4. The CI gate compares a PR with its base branch on the same runner:** identical builds differed by at most 5.2%, and a 20 ms slowdown failed the gate (+18.6% to +24.8% TTFT p95). It catches regressions of roughly 10% or more.
+
+**5. A final session on a real L4 confirmed the fix for rare 502s:** with the gateway's idle-connection limit at vLLM's 5 s, an idle-connection probe got 5 × `502` in 800 requests; at 4 s, 0 in 800. It also ruled out my explanation for TTFT being lower through the gateway than direct: a Linux client inside the cluster saw the same gap, so it isn't the macOS client.
 
 Full write-up: [docs/phase-7-observability-ci.md](docs/phase-7-observability-ci.md)
 

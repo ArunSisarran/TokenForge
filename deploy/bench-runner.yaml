@@ -1,0 +1,20 @@
+# A pod for running loadgen from inside the cluster (bench/final_runpod.sh), so the client
+# isn't macOS. It reuses the gateway image (Python + httpx); loadgen and the workload come
+# from the bench-files ConfigMap. Results are copied out with `kubectl cp`.
+apiVersion: v1
+kind: Pod
+metadata: {name: bench-runner, labels: {app.kubernetes.io/name: bench-runner}}
+spec:
+  securityContext: {runAsNonRoot: true, runAsUser: 10001, seccompProfile: {type: RuntimeDefault}}
+  containers:
+    - name: bench
+      image: tokenforge-gateway:dev
+      imagePullPolicy: IfNotPresent
+      command: [sleep, infinity]
+      workingDir: /tmp
+      volumeMounts: [{name: bench, mountPath: /bench, readOnly: true}]
+      resources:
+        requests: {cpu: "1", memory: 256Mi}
+        limits: {memory: 1Gi}
+      securityContext: {allowPrivilegeEscalation: false, capabilities: {drop: [ALL]}}
+  volumes: [{name: bench, configMap: {name: bench-files}}]

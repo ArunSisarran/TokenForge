@@ -76,8 +76,11 @@ def engine_client(transport: httpx.AsyncBaseTransport | None = None) -> httpx.As
         headers={"Authorization": f"Bearer {key}"} if key else None,
         # No total timeout: a stream can legitimately run for minutes.
         timeout=httpx.Timeout(connect=5.0, read=120.0, write=10.0, pool=10.0),
-        # httpx's default cap of 100 connections would silently queue user 101.
-        limits=httpx.Limits(max_connections=1000, max_keepalive_connections=1000),
+        # httpx's default cap of 100 connections would silently queue user 101. Idle connections
+        # are dropped after UPSTREAM_KEEPALIVE_S (default 4), which must stay below the engine's own
+        # idle timeout (vLLM: 5 s): reusing a connection the engine is closing gives a 502.
+        limits=httpx.Limits(max_connections=1000, max_keepalive_connections=1000,
+                            keepalive_expiry=float(os.environ.get("UPSTREAM_KEEPALIVE_S", "4"))),
     )
 
 

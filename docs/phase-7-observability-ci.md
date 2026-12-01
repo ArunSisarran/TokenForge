@@ -17,6 +17,7 @@ RunPod can't provide.
 | Worst single crash | the router (one pod): 34 failed requests out of 1,000 |
 | Same crash with 2 router replicas | 5 failed requests, but the prefix-cache hit rate falls from 91% to 80% |
 | CI gate | identical builds pass (noise ≤ 5.2%); a 20 ms slowdown fails (+18.6% to +24.8% TTFT p95) |
+| Rare 502s (final real-vLLM session) | 5 / 800 with the gateway's old 5 s idle limit, 0 / 800 with 4 s |
 
 | Piece | Status |
 | --- | --- |
@@ -173,6 +174,63 @@ the largest difference +5.2% (TTFT p95 at c=64). A build with a deliberate
 slowdown of about 10% or more (roughly 9 ms at c=1, 16 ms at c=64) and will
 miss smaller ones. The workflow itself hasn't run on GitHub yet; the first PR
 after this commit will run it.
+
+## The final real-vLLM session
+
+`bench/final_runpod.sh` answered the two questions left open in Phases 4–5. It
+creates a RunPod L4 pod running the official vLLM image (INT4 + FP8 KV, as in
+Phase 2), points the cluster's gateway at it, and deletes the pod on any exit.
+I rehearsed it end to end against a fake RunPod API first; the rehearsals
+caught one real bug (the 853 KB workload was too big for client-side
+`kubectl apply`, which stores the whole object in a 256 KB annotation).
+
+**A. The rare 502s.** In Phase 5, 3 of 2,048 requests through the cluster
+failed with `502 engine unavailable`. Suspected cause: vLLM closes an idle
+connection after 5 s, and the gateway's pool also kept idle connections for
+5 s, so the gateway sometimes reused a connection vLLM was closing.
+`bench/idle_probe.py` provokes exactly that: 16 workers each send a tiny
+request every 4.5–5.5 s, each on a fresh client connection (the gateway's own
+server also closes idle connections after 5 s, which would be a second, unrelated
+race), so only the gateway's pool to vLLM sits idle at the edge.
+
+| Gateway idle limit (`UPSTREAM_KEEPALIVE_S`) | Round 1 | Round 2 | Total |
+| --- | --- | --- | --- |
+| 5 s (old) | 2 × 502 | 3 × 502 | 5 / 800 |
+| 4 s (new default) | 0 | 0 | **0 / 800** |
+
+**8. Shortening the gateway's idle limit below vLLM's removed the 502s.**
+Five against zero is small, but if both settings failed at the same rate, a
+5–0 split would happen only about 3% of the time. The rule: a client's
+keep-alive timeout must be shorter than the server's, with margin for the
+network round trip.
+
+**B. Why TTFT was lower through the gateway than direct.** loadgen ran from
+the laptop and from a pod inside the cluster (`deploy/bench-runner.yaml`),
+each directly against vLLM and through the gateway, alternated, 2 rounds.
+Steady-state median TTFT (first wave excluded):
+
+| Client → path | c=1 | c=8 | c=32 | c=64 |
+| --- | --- | --- | --- | --- |
+| Laptop → vLLM | 210 / 222 ms | 319 / 305 | 435 / 439 | 523 / 482 |
+| Laptop → gateway → vLLM | 165 / 231 | 239 / 273 | 303 / 288 | 407 / 418 |
+| In-cluster pod → vLLM | 204 / 227 | 260 / 319 | 354 / 335 | 475 / 468 |
+| In-cluster pod → gateway → vLLM | 145 / 194 | 268 / 285 | 304 / 306 | 344 / 392 |
+
+**9. My macOS-client hypothesis was wrong.** From a Linux pod inside the
+cluster, direct was still slower than through the gateway at c ≥ 32 (335–354
+vs 304–306 ms at c=32; 468–475 vs 344–392 at c=64). The in-cluster client
+was somewhat faster than the laptop, but most of the gap remained. At c=1
+everything is within noise. Throughput through the gateway was equal or 1%
+higher (961–964 vs 956–963 tok/s at c=64), and TPOT identical.
+
+**10. The cause is still open.** The leading suspect, consistent with the
+data but untested, is connection reuse: the gateway keeps one long-lived
+pool of warm connections to vLLM, while loadgen opens new connections at
+every level, each paying a handshake across the internet and starting from
+TCP's small initial window (slow start). The first wave at c=64, where all
+64 connections are new, shows the largest gap (628–748 ms direct vs 476–528
+through the gateway). Testing it would mean giving loadgen a client that
+persists across levels.
 
 ## What I didn't do
 

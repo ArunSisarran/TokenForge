@@ -1,0 +1,2013 @@
+{
+ "args": {
+  "url": "http://localhost:8080",
+  "model": "qwen3-8b",
+  "workers": 16,
+  "requests": 25,
+  "label": "final-idle-ka5-r1",
+  "out_dir": "bench/results",
+  "seed": 0
+ },
+ "results": [
+  {
+   "t": 1796097879.471156,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097879.4979122,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097879.59136,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097879.6017,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097879.6229372,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097879.60023,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097879.688162,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097879.8164139,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097879.8266518,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097879.839176,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097879.935425,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097879.987492,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097880.1579351,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097880.208096,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097880.320493,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097880.329586,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097884.376618,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097884.4723892,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097884.7958558,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097884.8330119,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097884.883586,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097884.950701,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097884.955178,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097884.9633799,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097884.970288,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097885.051035,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097885.1327412,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097885.213082,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097885.332005,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097885.571567,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097885.579394,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097885.863921,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097889.377768,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097889.5803351,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097889.723704,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097889.763083,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097889.933336,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097890.141022,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097890.255549,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097890.286329,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097890.1506891,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097890.398966,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097890.448969,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097890.5421388,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097890.5200121,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097890.59394,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097890.724517,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097890.674886,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097894.162053,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097894.4285839,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097895.1158102,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097895.132395,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097895.155125,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097895.1801012,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097895.326729,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097895.180969,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097895.372747,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097895.386704,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097895.546103,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097895.6649358,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097895.762401,
+   "ok": false,
+   "error": "HTTP 502: {\"error\":{\"message\":\"engine unavailable\",\"code\":502}}"
+  },
+  {
+   "t": 1796097895.78048,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097895.7530298,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097896.344239,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097898.883399,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097899.771925,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097899.855435,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097899.975559,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097900.053663,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097900.312026,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097900.356936,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097900.583657,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097900.6438642,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097900.659421,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097900.6464589,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097900.791342,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097900.8361459,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097900.822117,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097900.9656699,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097901.8146439,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097903.933805,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097904.747753,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097904.827801,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097904.898052,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097905.0217228,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097905.0729642,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097905.404056,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097905.440547,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097905.476243,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097905.5728672,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097905.718852,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097905.841577,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097906.092919,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097906.150166,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097906.171833,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097907.335297,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097909.4146519,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097909.452693,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097909.631839,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097909.6932852,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097910.237392,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097910.4912908,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097910.569647,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097910.6431339,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097910.781773,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097910.8834739,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097910.9380548,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097910.970783,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097911.226017,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097911.3471448,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097911.462373,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097911.974281,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097914.5274181,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097914.869869,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097915.065974,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097915.088484,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097915.1797178,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097915.382427,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097915.409365,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097916.08846,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097916.139534,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097916.1518788,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097916.265329,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097916.251771,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097916.321604,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097916.413354,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097916.581815,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097917.2122319,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097919.271146,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097919.95984,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097920.295794,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097920.504488,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097920.5475872,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097920.6530209,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097920.6755478,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097921.1083899,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097921.0879219,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097921.418596,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097921.3440309,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097921.4154088,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097921.463037,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097921.701986,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097921.898701,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097922.815236,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097924.302388,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097924.966517,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097925.207239,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097925.331622,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097925.804039,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097925.802507,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097925.961955,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097926.144958,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097926.4924932,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097926.577742,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097926.6268952,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097926.699957,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097926.943527,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097926.956128,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097927.492486,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097928.060908,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097928.983489,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097930.33584,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097930.462864,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097930.56612,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097930.599212,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097930.862067,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097930.987817,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097931.4511309,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097931.4880261,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097931.577889,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097931.635138,
+   "ok": false,
+   "error": "HTTP 502: {\"error\":{\"message\":\"engine unavailable\",\"code\":502}}"
+  },
+  {
+   "t": 1796097931.477084,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097932.1430552,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097932.244398,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097932.3345358,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097933.571264,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097933.736321,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097935.214032,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097935.279128,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097935.586515,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097935.630731,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097935.966607,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097936.247336,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097936.506666,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097936.6348531,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097936.884801,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097936.971243,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097936.9778318,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097937.15594,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097937.35461,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097937.406006,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097938.367133,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097938.772156,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097940.058501,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097940.238153,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097940.83287,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097940.895107,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097941.067289,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097941.11587,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097941.340147,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097941.850376,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097942.161431,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097942.173821,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097942.318198,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097942.298938,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097942.744096,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097942.8944619,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097943.499264,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097944.262269,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097944.905494,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097945.3961759,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097946.061697,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097946.160734,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097946.2399292,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097946.337147,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097946.7301178,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097946.838009,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097946.853355,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097947.244451,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097947.4188879,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097947.6091259,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097947.626771,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097947.708242,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097948.6355798,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097948.995799,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097949.722093,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097950.835718,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097950.919633,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097951.028311,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097951.389847,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097951.479157,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097951.903027,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097952.131348,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097952.231225,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097952.528268,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097952.573715,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097952.560619,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097952.932437,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097953.073905,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097953.788196,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097953.822405,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097955.2529001,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097955.855407,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097956.044533,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097956.1494799,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097956.271456,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097956.421261,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097956.774902,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097957.238728,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097957.209413,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097957.494864,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097957.9511402,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097957.851755,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097958.263604,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097958.303957,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097959.0352361,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097959.088634,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097960.481198,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097960.693624,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097960.889602,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097961.0110762,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097961.141988,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097961.605421,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097962.196429,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097962.227505,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097962.447121,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097962.816381,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097963.018186,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097963.305714,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097963.533605,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097963.6802182,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097963.8735209,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097964.777017,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097965.397177,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097965.5821362,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097965.861116,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097966.402785,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097966.595016,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097967.084533,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097967.786104,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097967.809769,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097968.0848489,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097968.1962519,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097968.278234,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097968.525774,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097968.56642,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097969.073927,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097969.291098,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097969.9601028,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097970.335156,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097970.412487,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097970.9811468,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097971.272022,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097971.8047569,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097972.215158,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097973.02269,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097973.34745,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097973.453483,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097973.490554,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097973.417593,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097973.5885298,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097973.977092,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097974.133745,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097974.704275,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097974.9592478,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097975.809611,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097975.9167402,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097976.507669,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097976.559124,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097976.6022441,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097977.5666728,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097977.779176,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097978.008824,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097978.397275,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097978.743077,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097978.746159,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097978.987054,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097979.194984,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097979.2023702,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097980.379682,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097980.609427,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097980.90517,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097981.2431428,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097981.5400908,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097981.5444539,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097981.732975,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097982.638138,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097982.953724,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097982.988885,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097983.6823418,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097983.826388,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097983.927444,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097984.1165838,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097984.5205739,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097984.657641,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097985.3639832,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097985.4168892,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097985.654123,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097986.677265,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097986.775628,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097986.898297,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097987.150193,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097987.6616771,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097987.8156228,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097988.27981,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097988.387425,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097988.857619,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097989.2087748,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097989.491588,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097989.487096,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097989.8382778,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097990.5988202,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097990.728244,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097990.9211662,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097992.136311,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097992.229791,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097992.239085,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097992.273773,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097993.092881,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097993.169922,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097993.409311,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097993.630382,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097994.0392141,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097994.223543,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097994.6909828,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097994.728648,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097994.9337118,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097995.809999,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097996.271372,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097996.2141912,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097996.758472,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097997.5773492,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097997.657121,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097997.711909,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097998.288487,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097998.315246,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097998.4369762,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097998.444093,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097999.058155,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097999.704962,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097999.8510778,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097999.817014,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796097999.8295848,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796098000.5627599,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796098001.072354,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796098001.544571,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796098001.692541,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796098002.524378,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796098003.090474,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796098003.213105,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796098003.2806652,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796098003.2661388,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796098003.3602319,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796098003.435439,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796098004.1652749,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796098004.614687,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796098004.941917,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796098004.971663,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796098005.504152,
+   "ok": true,
+   "error": null
+  },
+  {
+   "t": 1796098006.920602,
+   "ok": true,
+   "error": null
+  }
+ ]
+}

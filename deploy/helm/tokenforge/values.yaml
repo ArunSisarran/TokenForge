@@ -5,6 +5,7 @@ gateway:
   replicas: 2                     # two processes share rate limits through Redis
   nodePort: 30080                 # deploy/kind.yaml maps it to localhost:8080
   upstreamUrl: ""                 # empty: the engine Service; set to route through the llm-d router
+  upstreamKeepaliveSeconds: "4"   # below the engine's idle timeout (vLLM 5 s); see gateway/app.py
   tracing:
     otlpEndpoint: ""              # e.g. http://jaeger.monitoring.svc:4318 (deploy/observability.sh)
     sampleRatio: "0.1"            # trace 1 request in 10, so load tests don't flood the trace store

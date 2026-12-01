@@ -30,6 +30,7 @@ spec:
           env:
             - {name: UPSTREAM_URL, value: {{ .Values.gateway.upstreamUrl | default (printf "http://%s:8000" (include "tokenforge.engineService" .)) | quote }}}
             - {name: REDIS_URL, value: "redis://{{ .Release.Name }}-redis:6379"}
+            - {name: UPSTREAM_KEEPALIVE_S, value: {{ .Values.gateway.upstreamKeepaliveSeconds | quote }}}
             - name: UPSTREAM_API_KEY
               valueFrom: {secretKeyRef: {name: {{ .Release.Name }}-engine, key: apiKey}}
             {{- with .Values.gateway.tracing.otlpEndpoint }}

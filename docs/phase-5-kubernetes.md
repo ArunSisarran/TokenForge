@@ -126,16 +126,19 @@ two direct runs differ by ~20 ms of TTFT at c=1 and 17 points of SLO
 attainment at c=64, which is the noise floor of this internet path. From c=8
 up, the cluster path was 100–150 ms *faster* to the first token in both
 rounds. Phase 4 saw the same thing and I put it down to the network drifting
-between runs; alternating rules that out. My hypothesis, not yet tested, is
-the client: going direct, loadgen on macOS receives every stream over the
-internet itself, while via the cluster a Linux process does.
+between runs; alternating rules that out. My hypothesis was the client: going
+direct, loadgen on macOS receives every stream over the internet itself,
+while via the cluster a Linux process does. **The final session (Phase 7)
+ruled that out:** a Linux pod in the cluster saw the same gap. The cause is
+still open.
 
 **6. Three of 2,048 requests through the cluster failed with `502 engine
 unavailable`, and none direct.** I suspect an idle-connection race: vLLM
 closes keep-alive connections after 5 s idle, and httpx's pool also keeps
 idle connections for 5 s. The usual fix is a shorter client-side idle limit
-(4 s), plus logging the real error. It's not applied yet, because only a real
-vLLM run can confirm it.
+(4 s), plus logging the real error. **Confirmed in the final session (Phase 7):**
+an idle-connection probe got 5 × `502` in 800 requests at 5 s and 0 in 800 at
+4 s, which is now the default.
 
 Two bugs found while testing the script against a fake RunPod API:
 
