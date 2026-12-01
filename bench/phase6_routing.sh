@@ -5,6 +5,7 @@
 #   router-load  llm-d router, queue + KV-utilization scorers only
 #   router       llm-d router default profile (+ prefix-cache scorer)
 #   router-inflight  default profile + active-request-scorer (the router's own in-flight counts)
+#   router2      router-inflight with 2 all-active router replicas (each keeps its own prefix index)
 # Each starts with cold caches; afterwards every engine pod's cache counters are saved.
 #
 # Run from the repo root with the venv active (needs deploy/fake-gpu.sh with 4 GPUs):
@@ -55,6 +56,9 @@ run() {  # setup name
     router)      bash deploy/router.sh > /dev/null
                  helm upgrade tf deploy/helm/tokenforge "${TF[@]}" --set gateway.upstreamUrl=http://tfr-epp:8081 > /dev/null ;;
     router-inflight) bash deploy/router.sh -f deploy/router-inflight.yaml > /dev/null
+                 helm upgrade tf deploy/helm/tokenforge "${TF[@]}" --set gateway.upstreamUrl=http://tfr-epp:8081 > /dev/null ;;
+    router2)     bash deploy/router.sh -f deploy/router-inflight.yaml --set router.epp.replicas=2 \
+                   --set router.epp.haMode=all-active > /dev/null
                  helm upgrade tf deploy/helm/tokenforge "${TF[@]}" --set gateway.upstreamUrl=http://tfr-epp:8081 > /dev/null ;;
     *) echo "unknown setup $1"; exit 1 ;;
   esac

@@ -5,7 +5,7 @@ from a deliberately naive baseline to an optimized, autoscaled Kubernetes
 deployment. Every layer is benchmarked against the one before it, so each
 optimization comes with a measured before/after number.
 
-**Model:** Qwen3-8B  **Hardware:** NVIDIA L4 (24 GB)  **Status:** Phases 0–6 complete, Phase 7 next
+**Model:** Qwen3-8B  **Hardware:** NVIDIA L4 (24 GB)  **Status:** all phases (0–7) complete
 
 ---
 
@@ -258,6 +258,25 @@ Full write-up: [docs/phase-6-routing-autoscaling.md](docs/phase-6-routing-autosc
 
 ---
 
+## Phase 7 findings: observability, chaos and CI
+
+The gateway exports Prometheus metrics and OpenTelemetry traces, a Grafana
+dashboard shows gateway, router and engine together, a chaos test crashes
+each component under load, and a GitHub Actions gate benchmarks every PR
+against its base branch.
+
+**1. Traces put the gateway and router at under 1 ms per request:** Redis key lookup 0.25 ms + rate-limit check 0.20 ms, router scheduling 0.12 ms, against ~830 ms to the first token. Trace context passed through the router's Envoy to its endpoint picker (45 of 46 traces span both).
+
+**2. The single router pod was the weak point:** crashing it failed 34 of 1,000 requests (15 streams cut, 19 refused), because its Envoy carries every token. Crashing an engine, a gateway pod or Redis failed 1, 1 and 7.
+
+**3. Two router replicas cut that to 5, at a price:** each replica keeps its own record of where prefixes are cached, so the hit rate fell from 91% to 80%.
+
+**4. The CI gate compares a PR with its base branch on the same runner:** identical builds differed by at most 5.2%, and a 20 ms slowdown failed the gate (+18.6% to +24.8% TTFT p95). It catches regressions of roughly 10% or more.
+
+Full write-up: [docs/phase-7-observability-ci.md](docs/phase-7-observability-ci.md)
+
+---
+
 ## Roadmap
 
 - [x] **Phase 0: Baseline.** Naive HF server and benchmark harness
@@ -279,7 +298,7 @@ Full write-up: [docs/phase-6-routing-autoscaling.md](docs/phase-6-routing-autosc
 - [x] **Phase 4: Containers.** Multi-stage gateway image, compose stack, Trivy scans, official vLLM image on a GPU
 - [x] **Phase 5: Kubernetes.** Helm chart, probes, zero-downtime rolling updates, real vLLM via an external Service, GPU scheduling (simulated node)
 - [x] **Phase 6: Routing and autoscaling.** llm-d router (prefix-cache aware), KEDA autoscaling on requests in flight (simulated replicas)
-- [ ] **Phase 7: Observability and CI.** Grafana dashboards, tracing, benchmark regression gate in CI
+- [x] **Phase 7: Observability and CI.** Grafana dashboard, OpenTelemetry tracing, chaos test, benchmark regression gate in CI
 
 ---
 
@@ -293,6 +312,7 @@ TokenForge/
 │   ├── fake-gpu.sh         # makes a kind worker look like a GPU node
 │   ├── router.sh           # llm-d router (standalone) + router-*.yaml profiles
 │   ├── autoscaling.sh      # minimal Prometheus + KEDA
+│   ├── observability.sh    # Grafana (dashboard in grafana/) + Jaeger
 │   └── helm/tokenforge/    # chart: gateway, Redis, engine (simulator or external vLLM)
 ├── baseline/
 │   └── server.py           # Phase 0: naive HF server (frozen; it's the "before")
@@ -307,6 +327,8 @@ TokenForge/
 │   ├── phase6_routing.sh   # Phase 6: Service vs llm-d router profiles
 │   ├── phase6_autoscale.sh # Phase 6: KEDA under a load step
 │   ├── plot_timeline.py    # replicas + TTFT over time
+│   ├── chaos.sh            # Phase 7: crash each component under load (+ chaos_report.py)
+│   ├── ci_bench.sh         # Phase 7: CI benchmark of one gateway image (+ regress.py)
 │   ├── workloads/          # committed once, never edited
 │   └── results/            # one JSON per run, with full metadata
 ├── gateway/

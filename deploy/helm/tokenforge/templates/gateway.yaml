@@ -11,6 +11,9 @@ spec:
     metadata:
       labels: {app.kubernetes.io/name: gateway, app.kubernetes.io/instance: {{ .Release.Name }}}
       annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "8080"
+        prometheus.io/path: /metrics/
         # Env vars from a Secret are read only at pod start: roll the pods when the key changes.
         checksum/engine-secret: {{ include (print $.Template.BasePath "/secret.yaml") . | sha256sum }}
     spec:
@@ -29,6 +32,11 @@ spec:
             - {name: REDIS_URL, value: "redis://{{ .Release.Name }}-redis:6379"}
             - name: UPSTREAM_API_KEY
               valueFrom: {secretKeyRef: {name: {{ .Release.Name }}-engine, key: apiKey}}
+            {{- with .Values.gateway.tracing.otlpEndpoint }}
+            - {name: OTEL_EXPORTER_OTLP_ENDPOINT, value: {{ . | quote }}}
+            - {name: OTEL_TRACES_SAMPLER, value: parentbased_traceidratio}
+            - {name: OTEL_TRACES_SAMPLER_ARG, value: {{ $.Values.gateway.tracing.sampleRatio | quote }}}
+            {{- end }}
           {{- if .Values.gateway.preStopSeconds }}
           lifecycle:
             # Keep serving while every node stops routing new requests here; only then SIGTERM.

@@ -5,6 +5,9 @@ gateway:
   replicas: 2                     # two processes share rate limits through Redis
   nodePort: 30080                 # deploy/kind.yaml maps it to localhost:8080
   upstreamUrl: ""                 # empty: the engine Service; set to route through the llm-d router
+  tracing:
+    otlpEndpoint: ""              # e.g. http://jaeger.monitoring.svc:4318 (deploy/observability.sh)
+    sampleRatio: "0.1"            # trace 1 request in 10, so load tests don't flood the trace store
   preStopSeconds: 5               # 0 disables; see docs/phase-5-kubernetes.md, piece 2
   # A pod being replaced gets this long to finish its streams before it is killed.
   # Longest stream: MAX_TOKENS_CAP 4096 x ~75 ms TPOT p95 at c=64 (Phase 2) ≈ 310 s.

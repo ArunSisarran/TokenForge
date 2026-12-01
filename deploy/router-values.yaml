@@ -14,3 +14,9 @@ router:
     resources:
       requests: {cpu: 250m, memory: 128Mi}
       limits: {memory: 512Mi}
+  # Spans go to Jaeger (deploy/observability.sh). parentbased_* follows the gateway's
+  # sampling decision, so a sampled request is traced through both.
+  tracing:
+    enabled: true
+    otelExporterEndpoint: http://jaeger.monitoring.svc:4317
+    sampling: {sampler: parentbased_traceidratio, samplerArg: "0.1"}

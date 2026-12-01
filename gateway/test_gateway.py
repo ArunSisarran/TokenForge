@@ -106,6 +106,18 @@ def test_engine_key_replaces_client_key(monkeypatch):
     asyncio.run(t())
 
 
+def test_metrics_count_responses_by_code():
+    async def t():
+        c = await gateway(rpm=1)
+        await c.post(URL, json=CHAT)
+        await c.post(URL, json=CHAT)
+        await c.post(URL, json=CHAT, headers={"Authorization": "Bearer nope"})
+        text = (await c.get("/metrics/")).text
+        for code in ("200", "429", "401"):
+            assert f'tokenforge_gateway_responses_total{{code="{code}"}}' in text, code
+    asyncio.run(t())
+
+
 def test_engine_down():
     async def t():
         c = await gateway(engine=httpx.MockTransport(down))

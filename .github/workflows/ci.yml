@@ -1,0 +1,51 @@
+# TokenForge CI: unit tests and chart checks on every push and PR; on PRs, a benchmark gate
+# that fails if the PR's gateway is >10% (and >5 ms) worse at p95 than the base branch's.
+name: ci
+on:
+  push: {branches: [main]}
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.14"}
+      - run: pip install -r gateway/requirements.txt pytest "fakeredis[lua]"
+      - run: python -m pytest gateway bench -q
+      - uses: azure/setup-helm@v4
+      - name: Lint and render the chart in every mode
+        run: |
+          helm lint deploy/helm/tokenforge
+          helm template tf deploy/helm/tokenforge > /dev/null
+          helm template tf deploy/helm/tokenforge --set engine.gpus=1 --set engine.autoscaling.enabled=true > /dev/null
+          helm template tf deploy/helm/tokenforge --set engine.mode=external \
+            --set engine.external.ip=10.0.0.1 --set-string engine.apiKey=k > /dev/null
+
+  bench-gate:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+        with: {fetch-depth: 0}
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.14"}
+      - run: pip install httpx
+      - name: Build the base branch's and this PR's gateway (same fake engine for both)
+        run: |
+          docker build -q --target gateway -t tokenforge-gateway:pr gateway/
+          docker build -q --target fake -t tokenforge-fake-engine gateway/
+          git worktree add ../base "${{ github.event.pull_request.base.sha }}"
+          docker build -q --target gateway -t tokenforge-gateway:base ../base/gateway/
+      - name: Benchmark base and PR alternately, twice each, on this runner
+        run: |
+          for round in 1 2; do
+            bash bench/ci_bench.sh tokenforge-gateway:base base-$round
+            bash bench/ci_bench.sh tokenforge-gateway:pr pr-$round
+          done
+      - name: Compare (fails the job on a regression)
+        run: python bench/regress.py --base ci-results/base-*.json --pr ci-results/pr-*.json
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: bench-results, path: ci-results/}

@@ -5,7 +5,8 @@ in front of an OpenAI-compatible engine (vLLM or SGLang).
 Run (Redis and the engine must already be up):
     UPSTREAM_URL=http://localhost:8000 REDIS_URL=redis://localhost:6379 \
         uvicorn gateway.app:app --port 8080
-Set UPSTREAM_API_KEY when the engine requires one (vllm serve --api-key).
+Set UPSTREAM_API_KEY when the engine requires one (vllm serve --api-key), and
+OTEL_EXPORTER_OTLP_ENDPOINT (e.g. http://jaeger:4318) to export traces.
 """
 
 import hashlib
@@ -19,6 +20,7 @@ import httpx
 import redis.asyncio as redis
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse, StreamingResponse
+from prometheus_client import Counter, make_asgi_app
 from starlette.background import BackgroundTask
 
 UPSTREAM_URL = os.environ.get("UPSTREAM_URL", "http://localhost:8000").rstrip("/")
@@ -27,6 +29,7 @@ MAX_BODY_BYTES = 1_000_000
 DEFAULT_MAX_TOKENS = 512
 MAX_TOKENS_CAP = 4096
 log = logging.getLogger("tokenforge.gateway")
+RESPONSES = Counter("tokenforge_gateway_responses", "Chat completion responses by HTTP status", ["code"])
 
 # Token buckets, checked and charged atomically. KEYS: one bucket per limit.
 # ARGV: (per-minute limit, cost) for each bucket. Charges every bucket or none.
@@ -88,12 +91,37 @@ async def lifespan(app: FastAPI):
     await app.state.redis.aclose()
 
 
+def setup_tracing(app: FastAPI):
+    """Trace each request, its Redis calls and its engine call, if an OTLP endpoint is set."""
+    if not os.environ.get("OTEL_EXPORTER_OTLP_ENDPOINT"):
+        return
+    from opentelemetry import trace
+    from opentelemetry.exporter.otlp.proto.http.trace_exporter import OTLPSpanExporter
+    from opentelemetry.instrumentation.fastapi import FastAPIInstrumentor
+    from opentelemetry.instrumentation.httpx import HTTPXClientInstrumentor
+    from opentelemetry.instrumentation.redis import RedisInstrumentor
+    from opentelemetry.sdk.resources import Resource
+    from opentelemetry.sdk.trace import TracerProvider
+    from opentelemetry.sdk.trace.export import BatchSpanProcessor
+
+    provider = TracerProvider(resource=Resource.create({"service.name": "tokenforge-gateway"}))
+    provider.add_span_processor(BatchSpanProcessor(OTLPSpanExporter()))
+    trace.set_tracer_provider(provider)
+    # Without exclude_spans, every streamed chunk becomes its own span (~130 per request).
+    FastAPIInstrumentor.instrument_app(app, excluded_urls="health,metrics", exclude_spans=["receive", "send"])
+    HTTPXClientInstrumentor().instrument()  # also sends a traceparent header to the engine
+    RedisInstrumentor().instrument()
+
+
 app = FastAPI(title="TokenForge gateway", lifespan=lifespan)
+app.mount("/metrics", make_asgi_app())
+setup_tracing(app)
 
 
 @app.exception_handler(APIError)
 async def api_error(request: Request, e: APIError):
     """Render APIError as {"error": {...}} so OpenAI clients can parse it."""
+    RESPONSES.labels(code=str(e.status)).inc()
     return JSONResponse({"error": {"message": e.message, "code": e.status}},
                         status_code=e.status, headers=e.headers)
 
@@ -176,6 +204,7 @@ async def chat_completions(request: Request):
     except httpx.HTTPError as e:
         log.warning("engine unavailable: %r", e)
         raise APIError(502, "engine unavailable")
+    RESPONSES.labels(code=str(resp.status_code)).inc()
     # aclose runs when the stream ends or the client disconnects; closing the
     # upstream connection makes vLLM abort the request and free its KV cache.
     return StreamingResponse(resp.aiter_bytes(), status_code=resp.status_code,

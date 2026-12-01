@@ -1,0 +1,31 @@
+# Jaeger v2 all-in-one (in-memory storage): receives OTLP traces on 4317 (gRPC) and
+# 4318 (HTTP) and serves its UI on 16686. Fine for a laptop cluster, not for keeping traces.
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: jaeger, namespace: monitoring, labels: {app.kubernetes.io/name: jaeger}}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app.kubernetes.io/name: jaeger}}
+  template:
+    metadata: {labels: {app.kubernetes.io/name: jaeger}}
+    spec:
+      containers:
+        - name: jaeger
+          image: jaegertracing/jaeger:2.23.0
+          ports:
+            - {name: otlp-grpc, containerPort: 4317}
+            - {name: otlp-http, containerPort: 4318}
+            - {name: ui, containerPort: 16686}
+          resources:
+            requests: {cpu: 100m, memory: 256Mi}
+            limits: {memory: 1Gi}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: jaeger, namespace: monitoring}
+spec:
+  selector: {app.kubernetes.io/name: jaeger}
+  ports:
+    - {name: otlp-grpc, port: 4317, targetPort: otlp-grpc}
+    - {name: otlp-http, port: 4318, targetPort: otlp-http}
+    - {name: ui, port: 16686, targetPort: ui}
